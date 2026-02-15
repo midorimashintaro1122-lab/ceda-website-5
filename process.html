@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&C Atelier Fashion Studio – Our Process</title>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --orange: #FF6B35;
+            --orange-hover: #E85A28;
+            --black: #1A1A1A;
+            --white: #FFFFFF;
+            --gray-light: #F8F8F8;
+            --gray-medium: #666666;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #E0E0E0;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--black);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--orange);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--orange);
+        }
+
+        .cta-button {
+            background: var(--orange);
+            color: var(--white);
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: 2px solid var(--orange);
+        }
+
+        .cta-button:hover {
+            background: var(--orange-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 70vh;
+            padding: 8rem 5% 4rem;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            background-image: linear-gradient(rgba(255,255,255,0.96), rgba(255,255,255,0.96)), url('https://images.unsplash.com/photo-1514996937319-344454492b37?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-heading {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-lead {
+            font-size: 1.1rem;
+            color: var(--gray-medium);
+            margin-bottom: 2rem;
+        }
+
+        .hero-media {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+        }
+
+        .hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Content */
+        .content {
+            padding: 0 5% 5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .content p {
+            color: var(--gray-medium);
+            margin-bottom: 1rem;
+        }
+
+        .content ul {
+            margin-left: 1.2rem;
+            color: var(--gray-medium);
+        }
+
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .secondary-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .secondary-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .note {
+            margin-top: 2rem;
+            padding: 1.5rem 1.75rem;
+            border-radius: 16px;
+            background: var(--gray-light);
+            border-left: 4px solid var(--orange);
+            color: var(--gray-medium);
+        }
+
+        .process-gallery {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .process-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+        }
+
+        @media (max-width: 968px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+                gap: 1rem 1.5rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .hero-heading {
+                font-size: 2.3rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">S&C Atelier Fashion Studio</a>
+        <ul>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="process.html">Process</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#contact" class="cta-button">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1 class="hero-heading">From First Idea to Production-Ready Pattern</h1>
+            <p class="hero-lead">
+                Every garment we develop follows a clear, structured path. We combine creative interpretation with
+                technical precision to take you from inspiration to a factory-ready package.
+            </p>
+            <p class="hero-lead" style="font-size: 1rem;">
+                Below is what we typically need to begin, and how we guide you through prototype, refinement,
+                digital grading, and preparation for full production.
+            </p>
+        </div>
+        <div class="hero-media">
+            <img src="3.jpg" alt="Digital garment pattern layout on screen">
+        </div>
+    </section>
+
+    <main class="content">
+        <div class="content-grid">
+            <div>
+                <h2>What We Need to Begin</h2>
+                <p>To begin developing your garment, we typically need one or more of the following:</p>
+                <ul>
+                    <li><strong>Measurement chart</strong> – a complete list of sizes and dimensions for the style</li>
+                    <li><strong>Reference sample</strong> – an existing garment we can analyze and use as a guide</li>
+                    <li><strong>Photo or sketch</strong> – clear visuals showing design details and construction</li>
+                </ul>
+
+                <h2 style="margin-top: 2rem;">Flexible Material Sourcing</h2>
+                <p>
+                    Material sourcing is flexible and agreed with each client. You may provide your own fabrics and trims,
+                    or we can assist in sourcing suitable materials according to your requirements and specifications.
+                </p>
+            </div>
+            <div class="secondary-image">
+                <img src="4.jpg" alt="Paper garment patterns on cutting table">
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <h2>From Prototype to Production</h2>
+            <p>
+                Once these elements are defined, we proceed with prototype development, sample refinement,
+                digital grading, and preparation for production, with the option to continue into full garment
+                manufacturing.
+            </p>
+            <p>
+                Clients can choose whether they need only sample development and full pre-production, or both
+                pre-production and garment manufacturing.
+            </p>
+        </div>
+
+        <div class="note">
+            <strong>Every collection is different.</strong> We adjust the depth of development, number of fit rounds,
+            and grading approach to suit your brand, your budget, and your launch calendar—keeping each step transparent
+            so you always know where your styles are in the process.
+        </div>
+
+        <div class="process-gallery">
+            <img src="1.jpg" alt="Fabric and pattern pieces prepared for cutting">
+            <img src="6.jpg" alt="Measuring tape and rulers on pattern pieces">
+            <img src="2.jpg" alt="Shirt sample with surrounding pattern pieces">
+            <img src="8.jpg" alt="Cutting fabric along pattern lines with electric cutter">
+            <img src="5.jpg" alt="Racks of finished patterns and garments in studio">
+            <img src="4.jpg" alt="Pattern making tools and curves on table">
+        </div>
+    </main>
+</body>
+</html>
+
